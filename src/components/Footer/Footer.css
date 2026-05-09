@@ -1,5 +1,8 @@
 .footer {
-    font-size: 16px;
-    color: #000;
-    width: 100%;
-  }
+  font-size: 16px;
+  color: white;
+  width: 100%;
+  background-color: black;
+  margin-top: auto;
+  flex-shrink: 0;
+}

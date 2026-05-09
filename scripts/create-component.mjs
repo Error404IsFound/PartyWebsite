@@ -45,6 +45,7 @@ async function run() {
   const componentDir = path.join(projectRoot, 'src', 'components', componentName)
   const jsxPath = path.join(componentDir, `${componentName}.jsx`)
   const cssPath = path.join(componentDir, `${componentName}.css`)
+  const indexPath = path.join(componentDir, 'index.js')
 
   if (await pathExists(componentDir)) {
     console.error(`Component already exists: src/components/${componentName}`)
@@ -69,9 +70,13 @@ export default ${componentName}
 }
 `
 
+  const indexTemplate = `export { default as ${componentName} } from './${componentName}'
+`
+
   await mkdir(componentDir, { recursive: true })
   await writeFile(jsxPath, jsxTemplate, 'utf8')
   await writeFile(cssPath, cssTemplate, 'utf8')
+  await writeFile(indexPath, indexTemplate, 'utf8')
 
   console.log(`Created component at src/components/${componentName}`)
 }
