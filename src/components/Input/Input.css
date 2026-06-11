@@ -1,0 +1,105 @@
+.input-wrapper {
+  --input-icon-offset: 16px;
+  --input-icon-size: 16px;
+  --input-icon-gap: 16px;
+  --input-padding-inline: 16px;
+
+  position: relative;
+  width: 100%;
+}
+
+.input {
+  font-size: 16px;
+  color: var(--text-h);
+  width: 100%;
+  height: 48px;
+  padding-inline: var(--input-padding-inline);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  box-sizing: border-box;
+}
+
+.input--has-icon-left {
+  padding-left: calc(
+    var(--input-icon-offset) + var(--input-icon-size) + var(--input-icon-gap)
+  );
+}
+
+.input--has-icon-right {
+  padding-right: calc(
+    var(--input-icon-offset) + var(--input-icon-size) + var(--input-icon-gap)
+  );
+}
+
+.input:focus {
+  outline: 2px solid var(--accent-border);
+  outline-offset: 0;
+}
+
+.input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.input[type='number']::-webkit-outer-spin-button,
+.input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.input-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: var(--input-icon-size);
+  line-height: 1;
+  color: var(--text);
+  pointer-events: none;
+}
+
+.input-icon--left {
+  left: var(--input-icon-offset);
+}
+
+.input-icon--right {
+  right: var(--input-icon-offset);
+}
+
+.input-label {
+  position: absolute;
+  left: var(--input-padding-inline);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  line-height: 1;
+  color: var(--text);
+  pointer-events: none;
+  transition:
+    top 0.2s ease,
+    left 0.2s ease,
+    transform 0.2s ease,
+    font-size 0.2s ease,
+    color 0.2s ease;
+  transform-origin: left center;
+}
+
+.has-icon-left .input-label {
+  left: calc(
+    var(--input-icon-offset) + var(--input-icon-size) + var(--input-icon-gap)
+  );
+}
+
+.input-wrapper--floating:focus-within .input-label,
+.input-wrapper--floating.is-filled .input-label {
+  top: 0;
+  transform: translateY(-50%) scale(0.85);
+  color: var(--text-h);
+  background: var(--bg);
+  padding-inline: 4px;
+}
+
+.has-icon-left.input-wrapper--floating:focus-within .input-label,
+.has-icon-left.input-wrapper--floating.is-filled .input-label {
+  left: var(--input-icon-offset);
+}

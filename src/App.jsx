@@ -25,11 +25,13 @@ function App() {
   return (
     <>
       <Header />
-      <Routes>
-        {pageRoutes.map(({ routePath, PageComponent }) => (
-          <Route key={routePath} path={routePath} element={<PageComponent />} />
-        ))}
-      </Routes>
+      <main className="app-content">
+        <Routes>
+          {pageRoutes.map(({ routePath, PageComponent }) => (
+            <Route key={routePath} path={routePath} element={<PageComponent />} />
+          ))}
+        </Routes>
+      </main>
       <Footer />
     </>
   )

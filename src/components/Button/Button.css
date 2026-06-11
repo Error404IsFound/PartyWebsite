@@ -1,0 +1,41 @@
+.button {
+  --button-icon-offset: 16px;
+  --button-icon-size: 16px;
+  --button-icon-gap: 16px;
+  --button-padding-inline: 16px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-icon-gap);
+  font-size: 16px;
+  color: #FFF;
+  width: 100%;
+  min-height: 48px;
+  padding-block: 8px;
+  padding-inline: var(--button-padding-inline);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.button--has-icon-left {
+  padding-left: var(--button-icon-offset);
+}
+
+.button--has-icon-right {
+  padding-right: var(--button-icon-offset);
+}
+
+.button-icon {
+  font-size: var(--button-icon-size);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--accent-border);
+  outline-offset: 0;
+}

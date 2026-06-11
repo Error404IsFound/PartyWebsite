@@ -2,6 +2,7 @@
   font-size: 16px;
   color: white;
   width: 100%;
+  box-sizing: border-box;
   background-color: black;
   margin-top: auto;
   flex-shrink: 0;

@@ -12,6 +12,7 @@
     "create:page": "node scripts/create-page.mjs"
   },
   "dependencies": {
+    "bootstrap-icons": "^1.13.1",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
     "react-router-dom": "^7.15.0"
