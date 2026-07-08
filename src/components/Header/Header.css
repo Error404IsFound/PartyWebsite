@@ -6,4 +6,32 @@
   background-color: black;
   padding: 1rem 4rem;
   text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.top-header-left {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.top-header-hover-group {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.header-hover-message {
+  width: 100%;
+  padding: 1rem 4rem;
+  background-color: #1a1a1a;
+  color: white;
+  box-sizing: border-box;
+}
+
+.top-header-right {
+  display: flex;
+  gap: 1rem;
 }

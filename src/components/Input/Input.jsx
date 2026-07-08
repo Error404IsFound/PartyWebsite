@@ -1,10 +1,10 @@
-import { useState } from 'react'
-import 'bootstrap-icons/font/bootstrap-icons.css'
-import './Input.css'
+import { useState } from 'react';
+import 'bootstrap-icons/font/bootstrap-icons.css';
+import './Input.css';
 
 function getIconClass(name) {
-  const iconName = name.startsWith('bi-') ? name : `bi-${name}`
-  return `bi ${iconName}`
+  const iconName = name.startsWith('bi-') ? name : `bi-${name}`;
+  return `bi ${iconName}`;
 }
 
 function Input({
@@ -19,12 +19,12 @@ function Input({
   onChange,
   ...props
 }) {
-  const labelText = label ?? placeholder
-  const [internalValue, setInternalValue] = useState(defaultValue ?? '')
-  const isControlled = value !== undefined
-  const currentValue = isControlled ? value : internalValue
-  const isFilled = String(currentValue).length > 0
-  const hasIcons = Boolean(iconLeft || iconRight)
+  const labelText = label ?? placeholder;
+  const [internalValue, setInternalValue] = useState(defaultValue ?? '');
+  const isControlled = value !== undefined;
+  const currentValue = isControlled ? value : internalValue;
+  const isFilled = String(currentValue).length > 0;
+  const hasIcons = Boolean(iconLeft || iconRight);
 
   const inputClasses = [
     'input',
@@ -33,14 +33,14 @@ function Input({
     className,
   ]
     .filter(Boolean)
-    .join(' ')
+    .join(' ');
 
   const handleChange = (event) => {
     if (!isControlled) {
-      setInternalValue(event.target.value)
+      setInternalValue(event.target.value);
     }
-    onChange?.(event)
-  }
+    onChange?.(event);
+  };
 
   const inputElement = (
     <input
@@ -51,10 +51,10 @@ function Input({
       onChange={hoverLabel ? handleChange : onChange}
       {...props}
     />
-  )
+  );
 
   if (!hoverLabel && !hasIcons) {
-    return inputElement
+    return inputElement;
   }
 
   const wrapperClasses = [
@@ -65,7 +65,7 @@ function Input({
     iconRight && 'has-icon-right',
   ]
     .filter(Boolean)
-    .join(' ')
+    .join(' ');
 
   return (
     <div className={wrapperClasses}>
@@ -86,7 +86,7 @@ function Input({
         />
       )}
     </div>
-  )
+  );
 }
 
-export default Input
+export default Input;
