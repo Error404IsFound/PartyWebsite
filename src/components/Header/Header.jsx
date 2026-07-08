@@ -1,32 +1,43 @@
 import './Header.css';
 import { Text } from '../Text';
 import { useState } from 'react';
+import { Button } from '../../components/Button';
 
 function Header() {
-  const [isHovered, setIsHovered] = useState(false);
+  const [hoveredIndex, setHoveredIndex] = useState(null);
+
+  const headerText = ['Header 1', 'Header 2', 'Header 3', 'Header 4'];
+  const navItems = [
+    <div>Text 1</div>,
+    <div>Text 2</div>,
+    <div>Text 3</div>,
+    <div>Text 4</div>,
+  ];
 
   return (
     <>
       <div className="top-header">
         <div className="top-header-left">
-          <Text textType="Primary">Header Text</Text>
-          <div
-            className="top-header-hover-group"
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-          >
-            <Text textType="Primary">Text 1</Text>
-            <Text textType="Primary">Text 2</Text>
-            <Text textType="Primary">Text 3</Text>
-            <Text textType="Primary">Text 4</Text>
+          <Text>Header Text</Text>
+          <div className="top-header-hover-group">
+            {navItems.map((label, index) => (
+              <Text
+                key={label}
+                // textType="Primary"
+                onMouseEnter={() => setHoveredIndex(index)}
+                onMouseLeave={() => setHoveredIndex(null)}
+              >
+                {label}
+              </Text>
+            ))}
           </div>
         </div>
         <div className="top-header-right">
-          <Text textType="Primary">Log In</Text>
+          <Button>Log In</Button>
         </div>
       </div>
-      {isHovered && (
-        <div className="header-hover-message">I have been hovered</div>
+      {hoveredIndex !== null && (
+        <div className="header-hover-message">{headerText[hoveredIndex]}</div>
       )}
     </>
   );
