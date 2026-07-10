@@ -65,7 +65,7 @@ body {
 .app-content {
   width: 100%;
   flex-grow: 1;
-  padding-inline: 16px;
+  /* padding-inline: 16px; */
   text-align: center;
   box-sizing: border-box;
 }

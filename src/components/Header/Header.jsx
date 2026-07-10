@@ -23,7 +23,6 @@ function Header() {
             {navItems.map((label, index) => (
               <Text
                 key={label}
-                // textType="Primary"
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
               >
