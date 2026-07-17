@@ -3,7 +3,7 @@ import { Text } from '../Text';
 import { useState } from 'react';
 import { Button } from '../../components/Button';
 
-function Header() {
+function Header({ sticky = false }) {
   const [hoveredIndex, setHoveredIndex] = useState(null);
 
   const headerText = ['Header 1', 'Header 2', 'Header 3', 'Header 4'];
@@ -15,7 +15,7 @@ function Header() {
   ];
 
   return (
-    <>
+    <div className={sticky ? 'header header--sticky' : 'header'}>
       <div className="top-header">
         <div className="top-header-left">
           <Text>Header Text</Text>
@@ -38,7 +38,7 @@ function Header() {
       {hoveredIndex !== null && (
         <div className="header-hover-message">{headerText[hoveredIndex]}</div>
       )}
-    </>
+    </div>
   );
 }
 
