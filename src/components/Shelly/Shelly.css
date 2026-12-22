@@ -1,0 +1,22 @@
+.shelly {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(100%, 640px);
+  margin-inline: auto;
+  padding: 24px 16px;
+  text-align: start;
+  font-size: 16px;
+}
+
+.shelly-history {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 35rem;
+  overflow: auto;
+}
+
+.shelly-reply {
+  white-space: pre-wrap;
+}
