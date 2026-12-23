@@ -17,6 +17,15 @@
   overflow: auto;
 }
 
+.shelly-reply[role='user'] {
+  text-align: right;
+  color: var(--text-h);
+}
+
+/* .shelly-reply[role='assistant'] {
+  color: var(--text-h);
+} */
+
 .shelly-reply {
   white-space: pre-wrap;
 }

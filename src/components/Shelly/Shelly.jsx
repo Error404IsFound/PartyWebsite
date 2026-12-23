@@ -8,26 +8,79 @@ const CHAT_COMPLETIONS_URL = '/v1/chat/completions';
 const CHAT_MODEL = 'google/gemma-4-26b-a4b-qat';
 const STORAGE_KEY = 'shelly-chat-history';
 const COLOR_KEY = 'shelly-background-color';
-const SYSTEM_PROMPT =
-  'You are a helpful secretary named Shelly that can answer questions and help with tasks. When the user asks to change the page background, call set_background_color. Do not claim the color changed unless the tool result says it did.';
+const REMINDERS_KEY = 'user-reminders';
+const SYSTEM_PROMPT = `You are a helpful secretary named Shelly that can answer questions and help with tasks. When the user asks to change the page background, call set_background_color. Do not claim the color changed unless the tool result says it did. The date today is ${new Date().toLocaleDateString()}.`;
 
 const TOOLS = [
   {
     type: 'function',
     function: {
-      name: 'set_background_color',
+      name: 'create_reminder',
       description:
-        'Change the background color of the Shelly page. Use a CSS color such as a name, hex code, or rgb value.',
+        'Create a reminder for the user. The reminder will be displayed in the reminders section.',
       parameters: {
         type: 'object',
         properties: {
-          color: {
+          title: {
+            type: 'string',
+            description: 'The title of the reminder.',
+          },
+          description: {
+            type: 'string',
+            description: 'The description of the reminder.',
+          },
+          due_date: {
             type: 'string',
             description:
-              'The CSS color to apply, for example "lightblue" or "#1d4ed8".',
+              'The due date of the reminder. Use the format MM/DD/YYYY.',
           },
         },
-        required: ['color'],
+        required: ['title', 'due_date', 'description'],
+      },
+    },
+  },
+  {
+    type: 'function',
+    function: {
+      name: 'modify_reminder',
+      description:
+        'Modify a reminder for the user. The reminder will be displayed in the reminders section. This is separate from delete.',
+      parameters: {
+        type: 'object',
+        properties: {
+          title: {
+            type: 'string',
+            description: 'The title of the reminder.',
+          },
+          description: {
+            type: 'string',
+            description: 'The description of the reminder.',
+          },
+          due_date: {
+            type: 'string',
+            description:
+              'The due date of the reminder. Use the format MM/DD/YYYY.',
+          },
+        },
+        required: ['title', 'due_date', 'description'],
+      },
+    },
+  },
+  {
+    type: 'function',
+    function: {
+      name: 'delete_reminder',
+      description:
+        'Delete a reminder for the user. The reminder will be displayed in the reminders section. This is separate from modify.',
+      parameters: {
+        type: 'object',
+        properties: {
+          title: {
+            type: 'string',
+            description: 'The title of the reminder.',
+          },
+        },
+        required: ['title'],
       },
     },
   },
@@ -77,6 +130,59 @@ function parseToolArguments(raw) {
   }
 }
 
+function createReminder(title, description, due_date) {
+  const reminders = JSON.parse(localStorage.getItem(REMINDERS_KEY) ?? '[]');
+  const newReminder = { title, description, due_date };
+  reminders.push(newReminder);
+  localStorage.setItem(REMINDERS_KEY, JSON.stringify(reminders));
+  window.dispatchEvent(new Event('user-reminders-changed'));
+  return `Reminder created: ${title}.`;
+}
+
+function modifyReminder(title, description, due_date) {
+  const reminders = JSON.parse(localStorage.getItem(REMINDERS_KEY) ?? '[]');
+  const reminder = reminders.find((reminder) => reminder.title === title);
+  if (reminder) {
+    reminder.description = description;
+    reminder.due_date = due_date;
+  }
+  localStorage.setItem(REMINDERS_KEY, JSON.stringify(reminders));
+  window.dispatchEvent(new Event('user-reminders-changed'));
+  return `Reminder modified: ${title}.`;
+}
+
+function deleteReminder(title) {
+  const requestedTitle = String(title ?? '').trim();
+  let reminders = [];
+
+  try {
+    const parsed = JSON.parse(localStorage.getItem(REMINDERS_KEY) ?? '[]');
+    reminders = Array.isArray(parsed) ? parsed : [];
+  } catch {
+    reminders = [];
+  }
+
+  const nextReminders = reminders.filter(
+    (reminder) =>
+      String(reminder?.title ?? '')
+        .trim()
+        .toLowerCase() !== requestedTitle.toLowerCase(),
+  );
+
+  if (nextReminders.length === reminders.length) {
+    const titles = reminders
+      .map((reminder) => reminder?.title)
+      .filter(Boolean)
+      .join(', ');
+    return titles
+      ? `No reminder titled "${requestedTitle}" was found. Current reminders: ${titles}.`
+      : `No reminder titled "${requestedTitle}" was found.`;
+  }
+
+  localStorage.setItem(REMINDERS_KEY, JSON.stringify(nextReminders));
+  window.dispatchEvent(new Event('user-reminders-changed'));
+  return `Reminder deleted: ${requestedTitle}.`;
+}
 async function requestChat(messages) {
   const response = await fetch(CHAT_COMPLETIONS_URL, {
     method: 'POST',
@@ -157,7 +263,13 @@ function Shelly() {
           const result =
             name === 'set_background_color'
               ? setBackgroundColor(args.color)
-              : `Unknown tool: ${name}`;
+              : name === 'create_reminder'
+                ? createReminder(args.title, args.description, args.due_date)
+                : name === 'modify_reminder'
+                  ? modifyReminder(args.title, args.description, args.due_date)
+                  : name === 'delete_reminder'
+                    ? deleteReminder(args.title)
+                    : `Unknown tool: ${name}`;
 
           conversation.push({
             role: 'tool',
@@ -185,9 +297,12 @@ function Shelly() {
       {messages.length > 0 ? (
         <div className="shelly-history">
           {messages.map((item, index) => (
-            <Text key={`${item.role}-${index}`} className="shelly-reply">
-              <strong>{item.role === 'user' ? 'You' : 'Shelly'}</strong>
-              {': '}
+            <Text
+              key={`${item.role}-${index}`}
+              className="shelly-reply"
+              role={item.role}
+            >
+              <strong>{item.role === 'user' ? '' : 'Shelly: '}</strong>
               {item.content}
             </Text>
           ))}

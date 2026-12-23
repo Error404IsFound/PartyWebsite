@@ -1,0 +1,18 @@
+.reminders {
+  font-size: 16px;
+  color: var(--text-h);
+  width: min(100%, 280px);
+  min-height: 12rem;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-sizing: border-box;
+  text-align: start;
+}
+
+.reminders-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-h);
+  margin-bottom: 16px;
+}
