@@ -1,16 +1,42 @@
-# React + Vite
+# Shelly, the AI Assistant
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Shelly is a small AI assistant that runs on your own computer. It is a React app built with Vite that talks to a local language model through LM Studio, so your chats stay on your machine and you don't need a cloud API key.
 
-Currently, two official plugins are available:
+## What Shelly can currently do
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Chat with a local language model, with replies shown as they are generated
+- Remember the conversation so you can pick up where you left off
+- Run fully offline once your model is downloaded
 
-## React Compiler
+## Built with
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- [React](https://react.dev/) for the interface
+- [LM Studio](https://lmstudio.ai/) to run the model locally through its OpenAI-compatible server
+- ESLint and Prettier for code style
+- [gemma-4-26b-a4b-qat](https://huggingface.co/google/gemma-4-26B-A4B-it-qat-q4_0-unquantized) is used as the LLM for Shelly. It is a 26B "mixture of experts" model that only activates about 4B parameters per token, so it runs faster than a dense model of the same size., and this was used due to hardware constrictions.
 
-## Expanding the ESLint configuration
+## Project structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```
+ShellyTheAiAssistant/
+├── public/          Static files served as-is
+├── scripts/         Helper scripts for the project
+├── src/             The React app (components, logic, styles)
+├── index.html       App entry point
+├── vite.config.js   Vite settings
+├── eslint.config.js ESLint rules
+└── package.json     Dependencies and npm scripts
+```
+
+## Future Work
+
+Shelly will keep growing. Here is what's planned next:
+
+- [ ] Finalize the frontend design
+- [ ] Add reminders that notify the user
+- [ ] Add voice assistance
+- [ ] Add a notes feature
+
+## Contributing
+
+Ideas and bug reports are welcome. Open an issue, or fork the repo and send a pull request. Please run `npm run lint` before you submit.
