@@ -1,5 +1,5 @@
 import Cards from '../Cards/Cards';
-import Text from '../Text/Text';
+import Dropdown from '../Dropdown/Dropdown';
 import './Reminders.css';
 import { useState, useEffect } from 'react';
 
@@ -15,8 +15,21 @@ function readReminders() {
   }
 }
 
+function isCompleted(reminder) {
+  return reminder?.completed === true || reminder?.completed === 'true';
+}
+
+function priorityLabel(priority) {
+  const value = Number(priority);
+  if (value === 1) return 'High';
+  if (value === 2) return 'Medium';
+  return 'Low';
+}
+
 function Reminders() {
   const [reminders, setReminders] = useState(readReminders);
+  const [priorityFilter, setPriorityFilter] = useState('All');
+  const [statusFilter, setStatusFilter] = useState('All');
 
   useEffect(() => {
     const syncReminders = () => {
@@ -41,15 +54,42 @@ function Reminders() {
 
   return (
     <div className="reminders">
-      <Text className="reminders-title">Reminders</Text>
-      {reminders.map((reminder, index) => (
-        <Cards
-          key={reminder.id ?? `${reminder.title}-${index}`}
-          title={reminder.title}
-          description={reminder.description}
-          due_date={reminder.due_date}
-        />
-      ))}
+      {/* <Text className="reminders-title">Reminders</Text> */}
+      <Dropdown
+        title="Priority"
+        options={['All', 'High', 'Medium', 'Low']}
+        value={priorityFilter}
+        onChange={setPriorityFilter}
+      />
+      <Dropdown
+        title="Status"
+        options={['All', 'Completed', 'Not completed']}
+        value={statusFilter}
+        onChange={setStatusFilter}
+      />
+      {reminders
+        .filter((reminder) => {
+          const matchesPriority =
+            priorityFilter === 'All' ||
+            priorityLabel(reminder.priority) === priorityFilter;
+          const completed = isCompleted(reminder);
+          const matchesStatus =
+            statusFilter === 'All' ||
+            (statusFilter === 'Completed' && completed) ||
+            (statusFilter === 'Not completed' && !completed);
+
+          return matchesPriority && matchesStatus;
+        })
+        .map((reminder, index) => (
+          <Cards
+            key={reminder.id ?? `${reminder.title}-${index}`}
+            title={reminder.title}
+            description={reminder.description}
+            due_date={reminder.due_date}
+            priority={reminder.priority}
+            completed={reminder.completed}
+          />
+        ))}
     </div>
   );
 }

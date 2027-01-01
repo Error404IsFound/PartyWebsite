@@ -24,7 +24,7 @@ const pageRoutes = Object.entries(pageModules)
 function App() {
   return (
     <>
-      <Header sticky />
+      {/* <Header sticky /> */}
       <main className="app-content">
         <Routes>
           {pageRoutes.map(({ routePath, PageComponent }) => (
@@ -36,7 +36,7 @@ function App() {
           ))}
         </Routes>
       </main>
-      <Footer />
+      {/* <Footer /> */}
     </>
   );
 }
